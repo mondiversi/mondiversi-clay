@@ -5,7 +5,7 @@ from pathlib import Path
 from catalog import LANGS, PAGES, PHOTOS, CORRECT, SOURCES, icon as I
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://mondiversi.github.io/mondiversi-clay/'
+BASE = 'https://clay.mondiversi.me/'
 def read(path):
     return json.loads((ROOT/path).read_text(encoding='utf-8'))
 def save(path,text):
@@ -205,8 +205,8 @@ def resources(page):
     <a class="textlink" href="gallery.html">{t["photos"]}{I("right")}</a></div></section>
     <section id="originals">{join(original(c) for c in (('en','it') if lang=='en' else ('it','en')))}</section>
     {warning()}<section class="refs">{refs}<h2>{t["related"]}</h2>
-    <a class="resource" href="https://mondiversi.github.io/mondiversi-gold/{lang}/index.html">{t["gold"]} ↗</a>
-    <a class="resource" href="https://mondiversi.github.io/mondiversi-epigenetics/{lang}/index.html">{t["epig"]} ↗</a></section>'''
+    <a class="resource" href="https://gold.mondiversi.me/{lang}/index.html">{t["gold"]} ↗</a>
+    <a class="resource" href="https://epigenetics.mondiversi.me/{lang}/index.html">{t["epig"]} ↗</a></section>'''
 
 
 def embed(payload):

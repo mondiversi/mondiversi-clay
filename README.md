@@ -35,7 +35,7 @@ python scripts/build.py
 python scripts/check_site.py
 ```
 
-The expected GitHub Pages address after publication is `https://mondiversi.github.io/mondiversi-clay/`. Set `BASE` in `scripts/build.py` before rebuilding if the address changes.
+The expected GitHub Pages address after publication is `https://clay.mondiversi.me/`. Set `BASE` in `scripts/build.py` before rebuilding if the address changes.
 
 ## Credits
 

@@ -10,7 +10,7 @@ Il repository è predisposto per l’account **mondiversi** e il nome **mondiver
 4. Su GitHub apri **Settings → Pages**. In **Build and deployment** scegli **Deploy from a branch**, poi **main**, **/ (root)** e **Save**.
 5. Quando la pubblicazione è terminata, apri il collegamento mostrato da Pages. Verifica una lezione, il cambio lingua e la galleria anche da telefono.
 
-L’indirizzo previsto dopo la pubblicazione è `https://mondiversi.github.io/mondiversi-clay/`. La pagina iniziale propone la lingua del browser. Per un collegamento sempre in italiano usa il percorso `it/index.html`.
+L’indirizzo previsto dopo la pubblicazione è `https://clay.mondiversi.me/`. La pagina iniziale propone la lingua del browser. Per un collegamento sempre in italiano usa il percorso `it/index.html`.
 
 ## Con Git
 
