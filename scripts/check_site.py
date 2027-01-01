@@ -11,6 +11,15 @@ def main():
     anchors=[]
     images=read('content/images.json')
     assert set(images)=={str(n) for group in PHOTOS for n in group}|{'41'}
+    assert [n for group in PHOTOS for n in group]==list(range(41))
+    for code,article in read('content/originals.json').items():
+        blocks=article['blocks']
+        assert sum(b[0]=='heading' for b in blocks)==8,code
+        assert sum(b[0]=='photos' for b in blocks)==19,code
+        assert [n for b in blocks if b[0]=='photos' for n in b[2]]==list(range(41)),code
+        for b in blocks:
+            if b[0]=='text':
+                assert '<' not in re.sub(r'</?(?:strong|p|li|ul|ol|blockquote|em|br)>','',b[1]),code
     for f in images.values():
         raw=(ROOT/'assets/images'/f).read_bytes()
         assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
@@ -41,8 +50,14 @@ def main():
             ids=re.findall(' id="([^"]+)"',text)
             assert 'main' in ids and 'lang' in ids and len(ids)==len(set(ids)),name
             if 1<=i<=9:
+                assert 'experiment' in ids and text.count('class="instruction"')==3,name
+                assert [int(n) for n in re.findall(r'data-photo="(\d+)"',text)]==PHOTOS[i],name
                 assert f'data-answer="{CORRECT[i-1]}"' in text
                 assert re.findall(' data-option="(.)"',text)==list('xyw')
+            elif slug=='gallery':
+                assert [int(n) for n in re.findall(r'data-photo="(\d+)"',text)]==list(range(41)),name
+            elif slug=='sources':
+                assert {'originals','original-it','original-en'}<=set(ids),name
             data=json.loads(text.split('id="data">',1)[1].split('</script>',1)[0])
             assert data['index']==i and len(data['search'])==len(PAGES)
             dest=ROOT/name

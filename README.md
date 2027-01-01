@@ -2,7 +2,7 @@
 
 **[English edition](en/index.html) · [Edizione italiana](it/index.html) · [Pubblicazione su GitHub](PUBBLICAZIONE.md)**
 
-Can you turn a handful of soil into a small clay bar? Follow the original Mondiversi field experiment in 35 photographs, then test the material yourself. The three modules contain nine lessons and nine short quizzes.
+Can you turn a handful of soil into a small clay bar? Follow the original Mondiversi field experiment in 41 photographs, then test the material yourself. The three modules contain nine lessons and nine short quizzes.
 
 ![A view of the Mondiversi clay workshop](assets/images/clay-bar-zero.webp)
 
@@ -14,7 +14,7 @@ Can you turn a handful of soil into a small clay bar? Follow the original Mondiv
 - [Record results](en/lab.html). Calculate recovery yield and linear drying shrinkage. Print the worksheet or export a CSV.
 - [Photographs](en/gallery.html) · [References and credits](en/sources.html)
 
-The practical project ends with an air-dried bar. The final lesson uses archived examples to discuss fired ceramics. The course is for decorative samples only.
+The practical project ends with an air-dried bar. The final lesson includes the author’s original stove experiment, photographs of finishing the bar and a comparison of raw clay and fired ceramic. It distinguishes that account from recommended studio practice. The course is for decorative samples only.
 
 ## Editions
 

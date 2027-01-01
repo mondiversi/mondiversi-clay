@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<title>Mondiversi · Terracotta</title>
+<defs>
+ <linearGradient id="body"><stop stop-color="#86391f"/><stop offset=".18" stop-color="#cf6337"/><stop offset=".36" stop-color="#f8a763"/><stop offset=".61" stop-color="#e47b43"/><stop offset=".85" stop-color="#ac4426"/><stop offset="1" stop-color="#73291e"/></linearGradient>
+ <linearGradient id="lip" x2="0" y2="1"><stop stop-color="#ffc787"/><stop offset="1" stop-color="#b64a27"/></linearGradient>
+</defs>
+<path d="M22 16C6 9 1 24 15 37m27-21c16-7 21 8 7 21" stroke="#74301e" stroke-width="7" stroke-linecap="round"/>
+<path d="M21 15C7 9 2 24 15 36m28-21c14-6 19 9 6 21" stroke="#de7840" stroke-width="3.6"/>
+<path d="M20 8h24c-4 9-2 10 4 16 11 11 0 23-8 31l2 4H22l2-4c-8-8-19-20-8-31 6-6 8-7 4-16Z" fill="url(#body)" stroke="#78311d" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M20 59q12 3 24 0l-2-4q-10 2-20 0Z" fill="url(#body)" stroke="#78311d" stroke-width="1.5"/>
+<path d="M17 7q15-8 30 0v4q-15 5-30 0Z" fill="url(#lip)" stroke="#78311d" stroke-width="1.5"/>
+<ellipse cx="32" cy="7" rx="12" ry="2.25" fill="#572517"/>
+<path d="M15.5 25Q32 31 48.5 25M13 38q19 6 38 0" stroke="#74311c" stroke-width="2.4"/>
+<path d="M14 28q18 5 36 0M13 36q19 5 38 0" stroke="#ffdfa1" stroke-width="2"/>
+<path d="m14 30 4 5 4-4 5 6 5-5 5 5 5-6 4 4 4-5" stroke="#88331d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M21 23q5-4 5-7m-6 27 5 6" stroke="#ffe0a6" stroke-linecap="round" stroke-width="2.4" opacity=".8"/>
+</svg>

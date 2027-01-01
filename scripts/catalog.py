@@ -8,15 +8,18 @@ LANGS = {
 }
 PAGES = ['index','workbench','soil-test','mixing','first-pour','cloth-filter',
          'settling','coil-test','shrinkage','ceramics','lab','gallery','sources']
-PHOTOS = [[],[0,1],[3,4],[5,6],[7,8,9],[10,11,13,14],[16,15,17,18],
-          [19,20,21,22,23,24,25,26],[27,28,29,30],[33,36,37,38,39,40]]
+PHOTOS = [[],[0,1],[2,3,4],[5,6],[7,8,9],[10,11,12,13,14],[15,16,17,18],
+          [19,20,21,22,23,24,25,26],[27,28,29,30],[31,32,33,34,35,36,37,38,39,40]]
 CORRECT = 'yxwyxwxyw'
 SOURCES = [
     ('soil','Colorado State University Extension','Estimating Soil Texture','https://extension.colostate.edu/resource/estimating-soil-texture-sandy-loamy-or-clayey/'),
     ('soil','US EPA','Healthy Gardening Practices','https://www.epa.gov/lead/healthy-gardening-practices-reduce-exposure-lead-contaminated-soil'),
+    ('soil','USGS','Illite Group Minerals','https://pubs.usgs.gov/of/2001/of01-041/htmldocs/clays/illite.htm'),
+    ('soil','Southern Regional Aquaculture Center','Control of Clay Turbidity in Ponds','https://srac.tamu.edu/fact-sheets/serve/108'),
     ('labref','Ceramic Arts Network','How to Process Clay for Pottery','https://ceramicartsnetwork.org/daily/article/Going-Local-How-to-Dig-and-Process-Your-Own-Clay'),
     ('refmeasure','Digitalfire','Drying Shrinkage Test','https://digitalfire.com/test/dshr'),
     ('refmeasure','Digitalfire','Shrinkage and Absorption Test','https://digitalfire.com/test/49'),
+    ('refmeasure','Digitalfire','Firing and ceramic changes','https://digitalfire.com/article/200'),
     ('protect','Columbia University','Safely Handling Clays and Glazes','https://research.columbia.edu/ehs/safely-handling-clays-and-glazes'),
     ('protect','Western Carolina University','Ceramics Safety','https://www.wcu.edu/discover/campus-services-and-operations/facilities-management/safety-and-risk-management/visual-arts-theatre-safety/ceramics-safety.aspx'),
     ('protect','New York Academy of Art','Student Resources','https://nyaa.edu/student-resources/')

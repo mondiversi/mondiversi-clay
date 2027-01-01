@@ -22,6 +22,7 @@ def link(n):
 def image(n):
     return '../assets/images/'+images[str(n)]
 images = read('content/images.json')
+originals = read('content/originals.json')
 tabs = [(0,'grid','route'),(10,'lab','lab'),(11,'photos','photos'),(12,'refs','sources')]
 
 def figure(n):
@@ -85,22 +86,51 @@ def jar():
     <div class="steps">{join(f'<button data-state="{i}" aria-pressed="{str(i==0).lower()}">{i+1} · {t["jt"+str(i)]}</button>' for i in range(3))}</div>
     <p id="observe" aria-live="polite">{t['j0']}</p><noscript><p>{t['j1']}</p><p>{t['j2']}</p></noscript></div></section>'''
 
+def experiment(n):
+    """Put the relevant part of the author's account beside the original photos."""
+    k=str(n)
+    def step(i):
+        return f'<div class="instruction" id="step-{i}"><b>0{i}</b><p>{t[k+"abc"[i-1]]}</p></div>'
+    def paras(*keys):
+        return join(f'<p>{t[k+key]}</p>' for key in keys)
+    def diary(*keys):
+        return f'<section class="diary" id="experiment"><h2>{I("note")}{t["story"]}</h2>{paras(*keys)}</section>'
+    def shots(start=0,end=None):
+        return gallery(PHOTOS[n][start:end])
+    if n==1:
+        return diary('p','r','s')+shots()+step(1)+step(2)+step(3)
+    if n==2:
+        return step(1)+diary('p','r')+shots()+step(2)+step(3)
+    if n==3:
+        return step(1)+step(2)+shots()+diary('p')+step(3)
+    if n==4:
+        return step(1)+step(2)+shots()+diary('p','r')+step(3)
+    if n==5:
+        return step(1)+shots(0,3)+diary('p','r')+shots(3)+step(2)+step(3)
+    if n==6:
+        cases=join(f'<li>{t["6"+key]}</li>' for key in 'rsu')
+        passage=f'<section class="diary" id="experiment"><h2>{I("note")}{t["story"]}</h2>{paras("p")}<ol>{cases}</ol>{paras("v")}</section>'
+        return step(1)+shots(0,2)+passage+step(2)+shots(2)+step(3)
+    if n==7:
+        return step(1)+shots(0,4)+diary('p','r')+step(2)+shots(4,6)+step(3)+shots(6)
+    if n==8:
+        return diary('p','r','s','u')+shots(0,2)+step(1)+step(2)+shots(2)+step(3)
+    # Keep the workshop demonstration distinct from the historical firing account.
+    firing=f'<section class="diary" id="experiment"><h2>{I("note")}{t["story"]}</h2>{paras("p","r","s")}</section>'
+    details=f'<section class="science" id="science"><h2>{t["science"]}</h2>{paras("m","n")}{shots(6,8)}{step(2)}{paras("o")}{shots(8)}{step(3)}{paras("t2")}</section>'
+    return firing+shots(0,3)+paras('u')+shots(3,6)+f'<blockquote>{t["9v"]}</blockquote>'+step(1)+details
+
+
 def lesson(n):
     k=str(n)
     m=str((n-1)//3+1)
-    photos=PHOTOS[n]
-    split={5:2,6:2,7:4,8:2,9:2}.get(n,len(photos))
     quiz=join(f'<button class="choice" data-option="{v}"><b>{label}</b>{t[k+v]}</button>' for v,label in zip('xyw','ABC'))
     return f'''<article class="reader">
     <div class="between"><a class="eyebrow" href="index.html">{t['mod']} 0{m} · {t["m"+m]}</a>{actions()}</div>
     <div class="number">{t["les"]} <bdi>0{n} / 09</bdi></div>
     <h1>{t[k+"t"]}</h1><p class="lead">{t[k+"i"]}</p>
     {warning() if n in (1,9) else ''}
-    <div class="instruction" id="step-1"><b>01</b><p>{t[k+'a']}</p></div>
-    <div class="instruction" id="step-2"><b>02</b><p>{t[k+'b']}</p></div>
-    {gallery(photos[:split])}
-    <div class="instruction" id="step-3"><b>03</b><p>{t[k+'c']}</p></div>
-    {gallery(photos[split:]) if len(photos)>split else ''}
+    {experiment(n)}
     <section class="notice"><strong>{I('book')}{t["why"] if n not in (1,8,9) else t["safety"]}</strong><p>{t[k+'d']}</p></section>
     {jar() if n==6 else ''}
     <a class="textlink" href="lab.html#sheet">{I('lab')}{t["book"]}{I("right")}</a>
@@ -134,6 +164,28 @@ def lab():
     <button type="button" id="clear">{I('reset')}{t["clear"]}</button></div></form>
     <div class="panel"><h2>{t["notes"]}</h2><div id="allnotes"></div><button class="btn" data-notes>{I("save")}{t["txt"]}</button></div>'''
 
+def original(code):
+    """Keep the original captions, photo order and paragraphs together."""
+    doc=originals[code]
+    notice={
+        'it': 'Testo storico del 15 gennaio 2026. La prova nella stufa e la levigatura descrivono il mio esperimento. Per la cottura rivolgiti a un laboratorio di ceramica ed evita di carteggiare a secco. Il pezzo cotto può ancora assorbire acqua.',
+        'en': 'Original article from 15 January 2026. The wood stove and sanding were part of my experiment. Use a ceramics studio for firing and avoid dry sanding. Fired clay can still absorb water.'
+    }[code]
+    copy=read(f'content/{code}.json')
+    paragraphs=[]
+    for kind,value,*rest in doc['blocks']:
+        if kind=='heading':
+            paragraphs.append(f'<h3>{html(value)}</h3>')
+        elif kind=='photos':
+            photos=join(f'<a href="{image(n)}"><img src="{image(n)}" alt="{html(copy["f"+str(n)])}" loading="lazy"></a>' for n in rest[0])
+            paragraphs.append(f'<figure><div>{photos}</div><figcaption>{html(value)}</figcaption></figure>')
+        elif kind=='text':
+            # The archive contains only paragraph, emphasis, quotation and list markup.
+            paragraphs.append(value)
+    return f'''<details class="original" id="original-{code}" lang="{code}" dir="ltr">
+    <summary><b>{LANGS[code]}</b> · {html(doc["title"])}</summary>
+    <article><p class="notice">{notice}</p>{join(paragraphs)}</article></details>'''
+
 def resources(page):
     if page==10:
         return lab()
@@ -151,6 +203,7 @@ def resources(page):
     <section class="panel archive"><img src="{image(41)}" alt=""><div><h2>{t["archive"]}</h2>
     <p>{t["origin"]}</p><cite lang="it">Mondiversi · Come realizzare un lingottino di argilla da zero · 15.01.2026</cite>
     <a class="textlink" href="gallery.html">{t["photos"]}{I("right")}</a></div></section>
+    <section id="originals">{join(original(c) for c in (('en','it') if lang=='en' else ('it','en')))}</section>
     {warning()}<section class="refs">{refs}<h2>{t["related"]}</h2>
     <a class="resource" href="https://mondiversi.github.io/mondiversi-gold/{lang}/index.html">{t["gold"]} ↗</a>
     <a class="resource" href="https://mondiversi.github.io/mondiversi-epigenetics/{lang}/index.html">{t["epig"]} ↗</a></section>'''
@@ -180,14 +233,14 @@ def render(page):
 <meta property="og:type" content="website"><meta property="og:title" content="{title}">
 <meta property="og:url" content="{canonical}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{BASE}assets/images/{pic}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/moneta.svg">
+<link rel="icon" href="../assets/terracotta.svg">
 <script>try{{document.documentElement.dataset.theme=localStorage.getItem('clay.theme')||'system'}}catch{{}}</script>
-<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/course.css?v=2">
 <script type="application/json" id="data">{data}</script>
-<script defer src="../assets/js/course.js"></script></head>
+<script defer src="../assets/js/course.js?v=2"></script></head>
 <body class="p{page}"><a href="#main" class="skip">{t["skip"]}</a>
 <header><button id="menu" aria-label="{t["menu"]}" aria-controls="side" aria-expanded="false">{I("menu")}</button>
-<a class="brand" href="index.html"><img src="../assets/moneta.svg" width="38" height="38" alt="">Mondiversi</a>
+<a class="brand" href="index.html"><img src="../assets/terracotta.svg" width="38" height="38" alt="">Mondiversi</a>
 <a class="coursename" href="index.html">{t['title']}</a><div class="toptools">
 <button id="search" aria-label="{t["search"]}">{I("search")}<span>{t["search"]}</span><kbd>/</kbd></button>
 <label class="select">{I('globe')}<bdi>{lang.upper()}</bdi>{I("down")}<select id="lang" aria-label="{t["lang"]}"><option value="auto">{t["automatic"]}</option>{opts}</select></label>
@@ -210,7 +263,7 @@ if __name__=='__main__':
         names=[t[k] for k in keys]
         search=[]
         for n,k in enumerate(keys):
-            extra=['intro','d1','d2','d3'] if n==0 else [str(n)+i for i in 'iabcdq'] if n<=9 else ['calc','book','jar','yield','shrink'] if n==10 else [i for i in v if i[0]=='f' and i[1:].isdigit()] if n==11 else ['origin','soil','protect','refmeasure']
+            extra=['intro','d1','d2','d3'] if n==0 else [x for x in v if x.startswith(str(n)) and x[1:] not in ('x','y','w','z','t')]+['f'+str(x) for x in PHOTOS[n]] if n<=9 else ['calc','book','jar','yield','shrink'] if n==10 else [i for i in v if i[0]=='f' and i[1:].isdigit()] if n==11 else ['origin','soil','protect','refmeasure']
             search.append([v[k],link(n),' '.join(v[i] for i in extra)])
             urls.append(BASE+lang+'/'+link(n))
         for n in range(len(PAGES)):
