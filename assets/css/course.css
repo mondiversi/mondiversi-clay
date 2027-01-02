@@ -64,6 +64,8 @@ small,.between>span,.utilities,#reset,figcaption,footer,.number,.card p,.demo p{
 .section summary span{font-size:12px}
 .section a{font-size:13px;color:var(--muted);padding-block:7px;min-height:36px;margin-inline-start:18px}
 .section a b,.cardlist b{font-size:12px;font-weight:500;min-width:16px}
+/* Keep long chapter titles on the same lines when the selection changes. */
+#side .section a[aria-current="page"]{font-weight:400;text-shadow:0 0 .45px currentColor}
 #side :is(summary,a,button):hover,.choice:hover,.cardlist a:hover,#results a:hover{background-color:var(--bg);color:var(--a)}
 #side .complete b,.cardlist .complete b{color:var(--good);font-weight:bold;font-size:16px}
 #reset{margin-top:22px;font-size:13px}
