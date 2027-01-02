@@ -37,10 +37,70 @@
     if(!langs.includes(lang))lang='en';
     location.assign('../'+lang+'/'+search[index][1]+location.search+location.hash);
   };
+  // Keep the index separate from the reading position. History owns the
+  // current page's view; a single-use handoff follows an index link.
+  const sidebar = $('#side');
+  const sections = all('#side details.section');
+  const railKey = 'clay.sidebar.v1';
+  sidebar.style.overflowAnchor = 'none';
+  function indexView(link) {
+    return {
+      top: sidebar.scrollTop,
+      groups: sections.map(el=>el.open),
+      target: link?.href,
+      offset: link && link.getBoundingClientRect().top-sidebar.getBoundingClientRect().top
+    };
+  }
+  function applyView(view) {
+    if (!Array.isArray(view?.groups) || view.groups.length!==sections.length || !Number.isFinite(view.top)) return;
+    sections.forEach((el,i)=>el.open=view.groups[i]===true);
+    if(!sidebar.clientHeight)return; // A mobile drawer is laid out only when opened.
+    sidebar.scrollTop=view.top;
+    const link=view.target && all('#side nav a').find(a=>a.href===view.target);
+    if(link && Number.isFinite(view.offset) && link.getClientRects().length){
+      const offset=link.getBoundingClientRect().top-sidebar.getBoundingClientRect().top;
+      sidebar.scrollTop+=offset-view.offset;
+    }
+  }
+  let arrival=history.state?.[railKey];
+  function rememberView(){
+    if(sidebar.clientHeight)arrival=indexView();
+    if(arrival)try{history.replaceState({...history.state,[railKey]:arrival},'')}catch{}
+  }
+  sidebar.addEventListener('scrollend',rememberView);
+  sidebar.addEventListener('toggle',rememberView,true);
+  sidebar.addEventListener('click',event=>{
+    const a=event.target.closest('a[href]');
+    if(!a || event.defaultPrevented || event.button!==0 || event.metaKey || event.shiftKey ||
+       event.altKey || event.ctrlKey || a.target || a.hasAttribute('download'))return;
+    rememberView();
+    if(a.origin!==location.origin || a.pathname===location.pathname)return;
+    try{sessionStorage.setItem(railKey,JSON.stringify(indexView(a)))}catch{}
+  });
+  try{
+    const pending=JSON.parse(sessionStorage.getItem(railKey));
+    sessionStorage.removeItem(railKey);
+    if(pending?.target===location.href)arrival=pending;
+  }catch{}
+  if(arrival){
+    applyView(arrival);
+    rememberView();
+    window.addEventListener('pageshow',e=>{
+      if(!e.persisted)applyView(arrival);
+    },{once:true});
+  }
+
   function menu(open) {
+    if(!open)rememberView();
     document.body.classList.toggle('open',open);
     $('#menu').setAttribute('aria-expanded',String(open));
-    if(open) $('#side a').focus();
+    if(open) {
+      applyView(arrival);
+      const active=sidebar.querySelector('a[aria-current="page"]');
+      const focus=active && active.getClientRects().length ? active : sidebar;
+      if(focus===sidebar)sidebar.tabIndex=-1;
+      focus.focus({preventScroll:true});
+    }
     else $('#menu').focus();
   }
   $('#menu').onclick=()=>menu(!document.body.classList.contains('open'));
